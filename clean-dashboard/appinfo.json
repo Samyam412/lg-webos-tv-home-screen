@@ -1,0 +1,13 @@
+{
+  "id": "tv.local.cleandashboard",
+  "version": "1.0.3",
+  "vendor": "Personal TV dashboard",
+  "type": "web",
+  "main": "index.html",
+  "title": "Bruno",
+  "icon": "icon.png",
+  "largeIcon": "large-icon.png",
+  "iconColor": "#262a31",
+  "resolution": "1920x1080",
+  "supportGIP": true
+}

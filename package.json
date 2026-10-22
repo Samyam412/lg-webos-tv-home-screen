@@ -1,0 +1,17 @@
+{
+  "name": "lg-webos-tv-home-screen",
+  "version": "1.0.3",
+  "private": true,
+  "description": "Bruno: a lightweight, ad-free personal home dashboard for LG webOS TVs.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "python3 -m http.server 8787 --bind 127.0.0.1 --directory clean-dashboard",
+    "check": "node check-dashboard.cjs && node check-undo.cjs",
+    "package": "ares-package clean-dashboard --outdir dashboard-packages",
+    "tv:install": "ares-install --device lg-cleanup dashboard-packages/tv.local.cleandashboard_1.0.3_all.ipk",
+    "tv:launch": "ares-launch --device lg-cleanup tv.local.cleandashboard",
+    "undo": "node undo-dashboard.cjs"
+  },
+  "devDependencies": { "@webos-tools/cli": "3.2.6" }
+}

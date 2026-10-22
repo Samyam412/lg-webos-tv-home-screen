@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bruno</title>
+  <link rel="stylesheet" href="style.css?v=1.0.3">
+</head>
+<body>
+  <main class="home">
+    <h1>Bruno</h1>
+    <section class="launcher" aria-label="Your apps">
+      <p class="selection" id="selection">YouTube</p>
+      <nav class="dock" aria-label="App dock">
+        <button class="tile youtube" data-app="youtube.leanback.v4" data-label="YouTube" aria-label="YouTube" autofocus><img src="assets/youtube.png" alt=""></button>
+        <button class="tile netflix" data-app="netflix" data-label="Netflix" aria-label="Netflix"><img src="assets/netflix.png" alt=""></button>
+        <button class="tile spotify" data-app="spotify-beehive" data-label="Spotify" aria-label="Spotify"><img src="assets/spotify.png" alt=""></button>
+        <button class="tile website streamx" data-app="com.webos.app.browser" data-url="https://www.streamxtv.net/" data-label="StreamXTV" aria-label="StreamXTV website"><img src="assets/television-simple.svg" alt=""><span>StreamXTV</span></button>
+        <button class="tile soccer" data-app="com.webos.app.browser" data-url="https://streamseaste.cx/soccer" data-label="Soccer" aria-label="Soccer website"><img src="assets/soccer-ball.svg" alt=""></button>
+        <button class="tile website watchdgo" data-app="com.webos.app.browser" data-url="https://www.watchdgo.com/en" data-label="WatchDGO" aria-label="WatchDGO website"><img src="assets/television-simple.svg" alt=""><span>WatchDGO</span></button>
+        <button class="tile website apne" data-app="com.webos.app.browser" data-url="https://apne.co/" data-label="Apne" aria-label="Apne website"><img src="assets/television-simple.svg" alt=""><span>Apne</span></button>
+        <button class="tile more" id="more-button" data-label="Casting &amp; inputs" aria-label="Casting and inputs" aria-haspopup="dialog"><img src="assets/squares-four.svg" alt=""></button>
+      </nav>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-labelledby="more-title" hidden>
+      <div class="sheet-header"><h2 id="more-title">Casting &amp; inputs</h2><button id="close-sheet" class="close-button" aria-label="Close casting and inputs">Back</button></div>
+      <div class="destinations">
+        <button data-app="com.webos.app.miracast" data-label="Screen Share">Screen Share<span>Mirror your phone or computer</span></button>
+        <button data-app="airplay" data-label="AirPlay">AirPlay<span>Connect your Apple device</span></button>
+        <button data-app="com.webos.app.hdmi1" data-label="HDMI 1">HDMI 1<span>Connected device</span></button>
+        <button data-app="com.webos.app.hdmi2" data-label="HDMI 2">HDMI 2<span>Connected device</span></button>
+        <button data-app="com.webos.app.hdmi3" data-label="HDMI 3">HDMI 3<span>External input</span></button>
+      </div>
+    </section>
+  </main>
+  <script src="webOSTV.js"></script>
+  <script src="webOSTV-dev.js"></script>
+  <script src="app.js?v=1.0.3"></script>
+</body>
+</html>

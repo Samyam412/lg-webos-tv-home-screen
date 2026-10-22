@@ -1,0 +1,20 @@
+# Publish only the reusable dashboard, documentation, and build/undo entry points.
+# Local TV inventories, captures, pairing keys, tools and packaged builds stay private.
+/*
+!/.gitignore
+!/README.md
+!/THIRD_PARTY_NOTICES.md
+!/package.json
+!/package-lock.json
+!/check-dashboard.cjs
+!/check-undo.cjs
+!/undo-dashboard.cjs
+!/undo.sh
+!/clean-dashboard/
+!/docs/
+**/.DS_Store
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/node_modules/
