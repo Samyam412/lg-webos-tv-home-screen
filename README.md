@@ -33,6 +33,14 @@ On the TV:
 
 Developer Mode is temporary. Keep it enabled and use **EXTEND** before its session expires if you want to retain Bruno. Disabling Developer Mode removes developer-installed apps. See [LG's Developer Mode instructions](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app).
 
+### Remote renewal for this TV
+
+The private repository's [renewal workflow](.github/workflows/renew-lg.yml) checks LG every Monday at 05:17 UTC. It renews when 680 hours or less remain (normally every other Monday), retries transient failures and verifies the new time with LG. **Run workflow** in GitHub Actions forces an immediate renewal. After December 14, 2027 UTC, runs exit without contacting LG. Disable the workflow and delete the Actions secret when done.
+
+Only the session token belongs in the repository secret `LG_DEVMODE_TOKEN`. Never commit the token, personal renewal URL, SSH key or LG credentials. If the session changes, use webOS Dev Manager on the home network to get the new renewal URL and replace the secret with only the sessionToken value. Run the workflow and verify that LG reports a full session.
+
+This uses the [community renewal method](https://github.com/webosbrew/dev-manager-desktop#scheduled-developer-mode-renewal). The TV's displayed timer can lag behind LG's server. Keep the TV online during startup. If Developer Mode turns off, remote renewal alone cannot restore it or reinstall Bruno. Re-enable Developer Mode on the TV, reinstall Bruno and check startup registration before adding an input.
+
 ## 2. Download the project and install the tools
 
 ```sh

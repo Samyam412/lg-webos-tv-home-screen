@@ -1,0 +1,77 @@
+name: Renew LG Developer Mode
+
+on:
+  schedule:
+    # Check Mondays. Renew at about 14 days, leaving time for retries.
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check and renew directly with LG
+        env:
+          LG_TOKEN: ${{ secrets.LG_DEVMODE_TOKEN }}
+        shell: python
+        run: |
+          import datetime as dt
+          import json
+          import os
+          import re
+          import sys
+          import time
+          import urllib.parse
+          import urllib.request
+
+          if dt.datetime.now(dt.timezone.utc).date() > dt.date(2027, 12, 14):
+              sys.exit(0)
+
+          token = os.environ.get("LG_TOKEN")
+          if not token:
+              sys.exit("LG_DEVMODE_TOKEN is missing.")
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          def request(method):
+              url = "https://developer.lge.com/secure/" + method + "DevModeSession.dev?"
+              query = urllib.parse.urlencode({"sessionToken": token})
+              with urllib.request.build_opener(NoRedirect).open(url + query, timeout=15) as response:
+                  data = json.load(response)
+              if data.get("result") != "success":
+                  raise ValueError("LG declined the request")
+              return data
+
+          def remaining():
+              value = request("Check").get("errorMsg", "")
+              if not re.fullmatch(r"[0-9]{1,4}:[0-5][0-9]:[0-5][0-9]", value):
+                  raise ValueError("Unexpected session time")
+              hours, minutes, seconds = map(int, value.split(":"))
+              if hours > 1000:
+                  raise ValueError("Unexpected session duration")
+              print("LG session time remaining:", value)
+              return hours * 3600 + minutes * 60 + seconds
+
+          for attempt in range(3):
+              try:
+                  before = remaining()
+                  if before > 680 * 3600 and os.environ["GITHUB_EVENT_NAME"] == "schedule":
+                      print("Renewal not due yet.")
+                      break
+                  request("Reset")
+                  after = remaining()
+                  if after < 999 * 3600 or after < before - 60:
+                      raise ValueError("Renewal not verified")
+                  print("LG confirmed a full session.")
+                  break
+              except Exception as error:
+                  # HTTP error text may include the private session URL.
+                  print("LG check failed:", type(error).__name__)
+                  if attempt == 2:
+                      sys.exit("Check Developer Mode on the TV and refresh the secret if needed.")
+                  time.sleep(10)

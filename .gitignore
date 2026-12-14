@@ -18,3 +18,8 @@
 **/*.pem
 **/*.key
 **/node_modules/
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/renew-lg.yml
